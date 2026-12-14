@@ -1,6 +1,8 @@
 import { Link } from "wouter";
 import { ExternalLink } from "@/components/ui/external-link";
 
+const currentYear = new Date().getFullYear();
+
 export function Footer() {
   return (
     <footer className="bg-foreground text-muted py-12">
@@ -64,8 +66,7 @@ export function Footer() {
         </div>
         <div className="border-t border-muted-foreground/20 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} Rotary District 5680. All rights
-            reserved.
+            &copy; {currentYear} Rotary District 5680. All rights reserved.
           </p>
         </div>
       </div>

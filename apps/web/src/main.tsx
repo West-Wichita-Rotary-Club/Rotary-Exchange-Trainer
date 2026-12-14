@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { setBaseUrl } from "@rotary-exchange-trainer/api-client";
+import { setBaseUrl } from "@rotary-exchange-trainer/api-client/fetch";
 import App from "./App";
 import "./index.css";
 

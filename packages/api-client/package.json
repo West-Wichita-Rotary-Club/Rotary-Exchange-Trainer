@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./fetch": "./src/custom-fetch.ts",
     "./mocks": "./src/mocks.ts"
   },
   "dependencies": {
@@ -15,6 +16,6 @@
   },
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
-    "msw": "^3.0.3"
+    "msw": "^3.0.10"
   }
 }

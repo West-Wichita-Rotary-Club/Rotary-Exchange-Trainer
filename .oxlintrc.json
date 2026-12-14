@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error"
+  },
+  "options": {
+    "typeAware": true,
+    "maxWarnings": 0
+  },
+  "ignorePatterns": ["**/node_modules/**", "**/dist/**", "**/src/generated/**"],
+  "overrides": [
+    {
+      "files": [
+        "apps/web/src/**/*.{ts,tsx}",
+        "packages/api-client/src/**/*.ts"
+      ],
+      "env": {
+        "browser": true
+      }
+    },
+    {
+      "files": [
+        "apps/api/**/*.ts",
+        "apps/web/vite.config.ts",
+        "packages/api-contract/**/*.ts",
+        "scripts/**/*.mjs"
+      ],
+      "env": {
+        "node": true
+      }
+    }
+  ]
+}

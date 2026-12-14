@@ -5,8 +5,8 @@ client, an Express API, and an OpenAPI-first generated client and validation lay
 
 ## Requirements
 
-- Node.js 22 or newer
-- pnpm 12 (`corepack enable` is the simplest setup)
+- Node.js 22.18+, 24.11+, or 26+ (see the engine ranges in `package.json`)
+- pnpm 12.29 (pinned in `package.json`)
 
 ## Development
 
@@ -28,9 +28,10 @@ file to `.env.local` for local overrides.
 1. Change the source contract in `packages/api-contract/openapi.yaml`.
 2. Run `pnpm generate` to update the React Query client and server-side Zod schemas.
 3. Implement the API route using schemas exported by `@rotary-exchange-trainer/api-schema`.
-4. Consume the generated hooks and models from `@rotary-exchange-trainer/api-client`.
-5. Run `pnpm build` before committing. The build regenerates the client, type-checks every workspace,
-   and builds both deployable apps from a clean output directory.
+4. Consume the generated hooks and models from `@rotary-exchange-trainer/api-client`. Wrap screens
+   that use query hooks in React Query's `QueryClientProvider`; the current static pages do not need it.
+5. Run `pnpm lint` and `pnpm build` before committing. The build regenerates the client, type-checks
+   every workspace, and builds both deployable apps from a clean output directory.
 
 Generated files are committed so contract changes are reviewable. Do not edit files under a
 `src/generated/` directory by hand.
@@ -85,8 +86,13 @@ docs/reference/        Original project reference material
 | `pnpm dev:demo`     | Run the web app against MSW fixtures, no API     |
 | `pnpm build:demo`   | Build the read-only static demo for GitHub Pages |
 | `pnpm clean`        | Remove generated build output                    |
+| `pnpm lint`         | Lint source, scripts, and React hooks            |
+| `pnpm lint:fix`     | Apply safe automatic lint fixes                  |
 | `pnpm format`       | Format the workspace                             |
 | `pnpm format:check` | Check formatting without changing files          |
+
+Lint uses Oxlint with TypeScript type information, React hooks, and accessibility checks.
+Generated source and build output are excluded. The Pages workflow runs lint before building.
 
 ## Production output
 

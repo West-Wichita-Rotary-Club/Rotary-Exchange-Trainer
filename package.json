@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
-  "packageManager": "pnpm@12.6.0",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
-    "node": ">=22",
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0",
     "pnpm": ">=12"
   },
   "scripts": {
@@ -20,11 +20,15 @@
     "typecheck": "pnpm run typecheck:packages && pnpm --filter \"./apps/**\" --if-present run typecheck",
     "build": "pnpm run clean && pnpm run generate && pnpm run typecheck && pnpm --filter @rotary-exchange-trainer/api run build && pnpm --filter @rotary-exchange-trainer/web run build",
     "build:demo": "pnpm run clean && pnpm run generate && pnpm run typecheck && pnpm --filter @rotary-exchange-trainer/web run build:demo",
+    "lint": "oxlint apps packages scripts",
+    "lint:fix": "oxlint --fix apps packages scripts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "prettier": "^3.9.10",
-    "typescript": "~5.9.3"
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "prettier": "^3.10.2",
+    "typescript": "~7.0.2"
   }
 }
